@@ -1,8 +1,8 @@
 import re
 
-# ================================== #
+# ===================================== #
 # 1. Mocking Dependencies & Helpers  #
-# ================================== #
+# ===================================== #
 FILTER_FIELDS = ['category', 'brand', 'colour', 'size', 'gender']
 
 def load_catalogue():
@@ -119,7 +119,6 @@ BUDGET_CUES = {
     "under", "below", "less", "within", "max", "maximum", "budget",
     "upto", "up", "limit", "neeche", "niche", "kam", "andar", "tak",
 }
-
 
 def parse_number_tokens(tokens_list):
     if not tokens_list:
@@ -456,24 +455,12 @@ class Agent:
 
         return self.committed_id
 
-# ========================================== #
-# 4. Simulation / Execution Demonstration     #
-# ========================================== #
-# Instantiate tools and agent
+# Instantiate and perform test output print
 tools = MockTools()
-agent = Agent(tools=tools)
-
-# Start tracking session
-agent.start(request_id="full_demo_session_01")
-
-# User words stream
-words_to_observe = ["I", "want", "black", "Adidas", "running", "shoes", "size", "nine"]
-
-print("=== Simulating Word-by-Word Streaming ===\n")
-for w in words_to_observe:
-    step_result = agent.observe(w)
-    print(f"Word added: {w:<10} -> Current Agent State: {step_result}")
-
-final_product_id = agent.finish()
-print("\n=== Final Recommendation Result ===")
-print(f"Recommended Product ID: {final_product_id}")
+agent = Agent(tools=tools, max_wasted_searches=3)
+agent.start(request_id="test_run")
+stream = ["I", "want", "Adidas", "running", "shoes", "size", "9", "in", "black", "."]
+print("Starting simulation with stream:", stream)
+for word in stream:
+    res = agent.observe(word)
+    print(f"Word: {word:<8} | Detected Filters: {res.get('filters')}")
